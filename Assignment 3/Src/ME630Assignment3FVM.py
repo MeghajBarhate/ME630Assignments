@@ -299,7 +299,7 @@ def main(case, algorithm='SIMPLE', convectionScheme = 'UDS'):
         #Ny=33; Nx=round(L*Ny/(2*H))
         Ny=66; Nx=round(L*Ny/(2*H))
         rho=1; U0=1
-        Re=700
+        Re=400
         mu=rho*U0*(2*h)/Re
         xBC='inlet-outlet'
         # Parabolic inlet profile above the step
@@ -307,7 +307,7 @@ def main(case, algorithm='SIMPLE', convectionScheme = 'UDS'):
         southBC='wall'; uSouth=lambda t: 0
         northBC='wall'; uNorth=lambda t: 0
         dpdx=0
-        dt= 0.01 ; tEnd=100
+        dt= 0.1 ; tEnd=100
         tOut=np.array([1,5,10,20,50,100],dtype=float)
         stopWhenSteady=True
         caseFolderName=f'{caseName}_{Re:g}_{Nx}_{Ny}_{dt:g}_PecPlot'
